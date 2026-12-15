@@ -7,9 +7,10 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/Iori372552686/GoOne/lib/api/gerr"
 	"github.com/Iori372552686/GoOne/lib/api/logger"
-	"github.com/Iori372552686/GoOne/lib/api/uerror"
 	contribconfig "github.com/Iori372552686/GoOne/lib/contrib/config"
+	g1_protocol "github.com/Iori372552686/g1_common/protocol"
 )
 
 var (
@@ -32,11 +33,11 @@ func InitLocal(dir string) error {
 		// 加载整个文件
 		buf, err := os.ReadFile(filepath.Join(configureDir, fileName))
 		if err != nil {
-			return uerror.New(1, -1, "%s", err.Error())
+			return gerr.New(g1_protocol.ErrorCode_ERR_CONF, "gamedata_read", "%s", err.Error())
 		}
 
 		if err := f(string(buf)); err != nil {
-			return uerror.New(1, -1, "加载%s配置错误： %v", fileName, err)
+			return gerr.New(g1_protocol.ErrorCode_ERR_CONF, "gamedata_parse", "加载%s配置错误： %v", fileName, err)
 		}
 	}
 	return nil
@@ -80,16 +81,16 @@ var (
 //     失败时不接管（调用方负责 Close）。
 func InitRemote(cli contribconfig.Client) error {
 	if cli == nil {
-		return uerror.New(1, -1, "gamedata.InitRemote: config client is nil")
+		return gerr.New(g1_protocol.ErrorCode_ERR_CONF, "gamedata_init_remote", "gamedata.InitRemote: config client is nil")
 	}
 	sheets := sortedSheets()
 	if len(sheets) == 0 {
-		return uerror.New(1, -1, "gamedata.InitRemote: no sheets registered")
+		return gerr.New(g1_protocol.ErrorCode_ERR_CONF, "gamedata_init_remote", "gamedata.InitRemote: no sheets registered")
 	}
 
 	kvs, err := cli.Load()
 	if err != nil {
-		return uerror.New(1, -1, "gamedata.InitRemote load: %v", err)
+		return gerr.New(g1_protocol.ErrorCode_ERR_CONF, "gamedata_remote_load", "gamedata.InitRemote load: %v", err)
 	}
 	if err := applyKVs(kvs, sheets, true); err != nil {
 		return err
@@ -97,7 +98,7 @@ func InitRemote(cli contribconfig.Client) error {
 
 	watcher, err := cli.Watch()
 	if err != nil {
-		return uerror.New(1, -1, "gamedata.InitRemote watch: %v", err)
+		return gerr.New(g1_protocol.ErrorCode_ERR_CONF, "gamedata_remote_watch", "gamedata.InitRemote watch: %v", err)
 	}
 
 	st := &remoteState{cli: cli, watcher: watcher, done: make(chan struct{})}
@@ -164,13 +165,13 @@ func applyKVs(kvs []*contribconfig.KeyValue, sheets []string, strict bool) error
 		content, ok := byKey[fileName]
 		if !ok || strings.TrimSpace(content) == "" {
 			if strict {
-				return uerror.New(1, -1, "远端配置缺失或为空: %s", fileName)
+				return gerr.New(g1_protocol.ErrorCode_ERR_CONF, "gamedata_remote_missing", "远端配置缺失或为空: %s", fileName)
 			}
 			continue
 		}
 		if err := fileMgr[sheet](content); err != nil {
 			if strict {
-				return uerror.New(1, -1, "加载%s配置错误： %v", fileName, err)
+				return gerr.New(g1_protocol.ErrorCode_ERR_CONF, "gamedata_remote_parse", "加载%s配置错误： %v", fileName, err)
 			}
 			logger.Errorf("gameconf changed parse failed! ** [dataId: %v ] err: %v **", fileName, err)
 		}

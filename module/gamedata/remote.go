@@ -4,9 +4,10 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/Iori372552686/GoOne/lib/api/gerr"
 	"github.com/Iori372552686/GoOne/lib/api/net_conf"
-	"github.com/Iori372552686/GoOne/lib/api/uerror"
 	"github.com/Iori372552686/GoOne/lib/contrib/config/factory"
+	g1_protocol "github.com/Iori372552686/g1_common/protocol"
 )
 
 // InitNacos 在 app init 时基于 lib/contrib/config/factory 构造 Nacos 后端 client，
@@ -21,7 +22,7 @@ import (
 func InitNacos(conf net_conf.NacosConf) error {
 	dataIDs := SheetFiles()
 	if len(dataIDs) == 0 {
-		return uerror.New(1, -1, "gamedata.InitNacos: no sheets registered")
+		return gerr.New(g1_protocol.ErrorCode_ERR_CONF, "gamedata_init_nacos", "gamedata.InitNacos: no sheets registered")
 	}
 
 	cli, err := factory.NewClient(factory.Config{

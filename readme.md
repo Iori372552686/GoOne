@@ -22,7 +22,7 @@ go get github.com/Iori372552686/GoOne/lib/db/redis@v0.1.0
 
 | 分类 | 模块 |
 | --- | --- |
-| 框架 API | [cmd_handler](lib/api/cmd_handler/README.md)、[datetime](lib/api/datetime/README.md)、[error_sentry](lib/api/error_sentry/README.md)、[gerr](lib/api/gerr/README.md)、[http_client](lib/api/http_client/README.md)、[logger](lib/api/logger/README.md)、[logo](lib/api/logo/README.md)、[net_conf](lib/api/net_conf/README.md)、[sharedstruct](lib/api/sharedstruct/README.md)、[uerror](lib/api/uerror/README.md) |
+| 框架 API | [cmd_handler](lib/api/cmd_handler/README.md)、[datetime](lib/api/datetime/README.md)、[gerr](lib/api/gerr/README.md)、[http_client](lib/api/http_client/README.md)、[logger](lib/api/logger/README.md)、[logo](lib/api/logo/README.md)、[net_conf](lib/api/net_conf/README.md)、[sharedstruct](lib/api/sharedstruct/README.md) |
 | 远程配置 | [配置接口](lib/contrib/config/README.md)、[apollo](lib/contrib/config/apollo/README.md)、[consul](lib/contrib/config/consul/README.md)、[etcd](lib/contrib/config/etcd/README.md)、[地址工厂](lib/contrib/config/factory/README.md)、[kubernetes](lib/contrib/config/kubernetes/README.md)、[nacos](lib/contrib/config/nacos/README.md) |
 | 服务注册发现 | [注册发现接口](lib/contrib/registry/README.md)、[consul](lib/contrib/registry/consul/README.md)、[etcd](lib/contrib/registry/etcd/README.md)、[地址工厂](lib/contrib/registry/factory/README.md)、[kubernetes](lib/contrib/registry/kubernetes/README.md)、[nacos](lib/contrib/registry/nacos/README.md)、[zookeeper](lib/contrib/registry/zookeeper/README.md) |
 | 数据访问 | [dal](lib/db/dal/README.md)、[gorm](lib/db/gorm/README.md)、[mysql](lib/db/mysql/README.md)、[redis](lib/db/redis/README.md)、[shard](lib/db/shard/README.md)、[ssdb](lib/db/ssdb/README.md) |

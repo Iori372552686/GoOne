@@ -6,10 +6,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/Iori372552686/GoOne/lib/api/uerror"
+	"github.com/Iori372552686/GoOne/lib/api/gerr"
 	"github.com/Iori372552686/GoOne/tools/cfgtool/domain"
 	"github.com/Iori372552686/GoOne/tools/cfgtool/internal/base"
 	"github.com/Iori372552686/GoOne/tools/cfgtool/internal/logx"
+	g1_protocol "github.com/Iori372552686/g1_common/protocol"
 
 	"github.com/jhump/protoreflect/desc"
 	"github.com/jhump/protoreflect/desc/protoparse"
@@ -129,7 +130,7 @@ func LoadExternalProtos(dirs ...string) error {
 	for _, dir := range dirs {
 		files, err := base.Glob(dir, `\.proto$`, true)
 		if err != nil {
-			return uerror.New(1, -1, "扫描外部proto目录失败: %v", err)
+			return gerr.New(g1_protocol.ErrorCode_ERR_INTERNAL, "cfgtool_scan_proto", "扫描外部proto目录失败: %v", err)
 		}
 		if len(files) == 0 {
 			logx.Warnf("外部proto目录 %s 下无 .proto 文件", dir)
@@ -154,7 +155,7 @@ func LoadExternalProtos(dirs ...string) error {
 			protoKey := rel
 			content, err := os.ReadFile(abs)
 			if err != nil {
-				return uerror.New(1, -1, "读取外部proto失败 %s: %v", abs, err)
+				return gerr.New(g1_protocol.ErrorCode_ERR_INTERNAL, "cfgtool_read_proto", "读取外部proto失败 %s: %v", abs, err)
 			}
 			// 仅当 map 中不存在时写入（避免覆盖 cfgtool 自己生成的同名 key）
 			if _, exists := protoMgr[protoKey]; !exists {
@@ -266,7 +267,7 @@ func ParseProto() error {
 	paser := protoparse.Parser{Accessor: protoparse.FileContentsFromMap(protoMgr)}
 	descs, err := paser.ParseFiles(protoList...)
 	if err != nil {
-		return uerror.New(1, -1, "parse proto file error: %s", err.Error())
+		return gerr.New(g1_protocol.ErrorCode_ERR_INTERNAL, "cfgtool_parse_proto", "parse proto file error: %s", err.Error())
 	}
 	for i := range protoList {
 		descMap[protoList[i]] = descs[i]

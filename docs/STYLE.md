@@ -49,7 +49,7 @@
   1. 返回裸 `errors.New("timeout")` 这类无码错误穿越 RPC 边界；
   2. 业务 handler 直接写 `rsp.Ret.Code = ERR_X` 后 `return rsp, nil`
      （中间件会把失败统计为成功）——失败必须 `return nil, gerr.New(...)`；
-  3. 新增 `uerror.UError` 用法（仅 cfgtool 存量保留）。
+  3. 使用 `uerror`（已删除，统一改用 `gerr` 或标准库 `fmt.Errorf`）。
 - 包装错误必须用 `%w` 或 `gerr.Wrap` 保留错误链；判断错误用 `errors.Is/As`，不比较字符串。
 - `panic` 仅用于程序员错误（不可能到达的分支、init 期配置致命错误）；
   业务路径一律返回 error。goroutine 内用 `safego.Go`（recover + 指标，不杀进程）。

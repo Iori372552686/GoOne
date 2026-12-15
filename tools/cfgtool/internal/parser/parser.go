@@ -4,12 +4,13 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/Iori372552686/GoOne/lib/api/uerror"
+	"github.com/Iori372552686/GoOne/lib/api/gerr"
 	"github.com/Iori372552686/GoOne/tools/cfgtool/domain"
 	"github.com/Iori372552686/GoOne/tools/cfgtool/internal/base"
 	"github.com/Iori372552686/GoOne/tools/cfgtool/internal/errs"
 	"github.com/Iori372552686/GoOne/tools/cfgtool/internal/logx"
 	"github.com/Iori372552686/GoOne/tools/cfgtool/internal/manager"
+	g1_protocol "github.com/Iori372552686/g1_common/protocol"
 	"github.com/xuri/excelize/v2"
 )
 
@@ -37,7 +38,7 @@ func ParseFiles(files ...string) error {
 func parseTable(fileName string) error {
 	fp, err := excelize.OpenFile(fileName)
 	if err != nil {
-		return uerror.New(1, -1, "打开文件失败:%s", err.Error())
+		return gerr.New(g1_protocol.ErrorCode_ERR_INTERNAL, "cfgtool_open_file", "打开文件失败:%s", err.Error())
 	}
 	defer fp.Close()
 
@@ -58,7 +59,7 @@ func parseTable(fileName string) error {
 			return autoRegisterConfigs(fp, fileName, feature)
 		}
 		logx.Errorf("获取生成表失败:%s\n", err.Error())
-		return uerror.New(1, -1, "获取生成表失败:%s", err.Error())
+		return gerr.New(g1_protocol.ErrorCode_ERR_INTERNAL, "cfgtool_parse_table", "获取生成表失败:%s", err.Error())
 	}
 
 	// 解析生成表（声明额外规则）；未在生成表里声明的数据 sheet 仍自动注册为 config。
@@ -102,7 +103,7 @@ func parseTable(fileName string) error {
 				table, _ := base.ParseSheetTable(strs[1])
 				data, err := fp.GetRows(strs[1])
 				if err != nil {
-					return uerror.New(1, -1, "%s枚举表不存在%s  %v", fileName, strs[0], err.Error())
+					return gerr.New(g1_protocol.ErrorCode_ERR_INTERNAL, "cfgtool_missing_enum", "%s枚举表不存在%s  %v", fileName, strs[0], err.Error())
 				}
 				manager.AddTableFull(file, strs[1], domain.TypeOfEnum, "", data, nil, feature, table)
 				declaredSheets[strs[1]] = true
@@ -111,7 +112,7 @@ func parseTable(fileName string) error {
 				table, _ := base.ParseSheetTable(strs[1][:pos])
 				data, err := fp.GetRows(strs[1][:pos])
 				if err != nil {
-					return uerror.New(1, -1, "%s结构表不存在%s  %v", fileName, strs[0], err.Error())
+					return gerr.New(g1_protocol.ErrorCode_ERR_INTERNAL, "cfgtool_missing_struct", "%s结构表不存在%s  %v", fileName, strs[0], err.Error())
 				}
 				manager.AddTableFull(file, strs[1], domain.TypeOfStruct, strs[1][pos+1:], data, nil, feature, table)
 				declaredSheets[strs[1][:pos]] = true
@@ -119,7 +120,7 @@ func parseTable(fileName string) error {
 				pos := strings.Index(strs[1], ":")
 				data, err := fp.GetRows(strs[1][:pos])
 				if err != nil {
-					return uerror.New(1, -1, "%s配置表不存在%s  %v", fileName, strs[0], err.Error())
+					return gerr.New(g1_protocol.ErrorCode_ERR_INTERNAL, "cfgtool_missing_conf", "%s配置表不存在%s  %v", fileName, strs[0], err.Error())
 				}
 				table, _ := base.ParseSheetTable(strs[1][:pos])
 				manager.AddTableFull(file, strs[1], domain.TypeOfConfig, strs[1][pos+1:], data, base.Suffix(strs, 2), feature, table)

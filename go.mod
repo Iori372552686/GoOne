@@ -229,14 +229,12 @@ replace github.com/Iori372552686/g1_common => ./common
 replace (
 	github.com/Iori372552686/GoOne/lib/api/cmd_handler => ./lib/api/cmd_handler
 	github.com/Iori372552686/GoOne/lib/api/datetime => ./lib/api/datetime
-	github.com/Iori372552686/GoOne/lib/api/error_sentry => ./lib/api/error_sentry
 	github.com/Iori372552686/GoOne/lib/api/gerr => ./lib/api/gerr
 	github.com/Iori372552686/GoOne/lib/api/http_client => ./lib/api/http_client
 	github.com/Iori372552686/GoOne/lib/api/logger => ./lib/api/logger
 	github.com/Iori372552686/GoOne/lib/api/logo => ./lib/api/logo
 	github.com/Iori372552686/GoOne/lib/api/net_conf => ./lib/api/net_conf
 	github.com/Iori372552686/GoOne/lib/api/sharedstruct => ./lib/api/sharedstruct
-	github.com/Iori372552686/GoOne/lib/api/uerror => ./lib/api/uerror
 	github.com/Iori372552686/GoOne/lib/contrib/config => ./lib/contrib/config
 	github.com/Iori372552686/GoOne/lib/contrib/config/apollo => ./lib/contrib/config/apollo
 	github.com/Iori372552686/GoOne/lib/contrib/config/consul => ./lib/contrib/config/consul
@@ -310,7 +308,6 @@ require (
 	github.com/Iori372552686/GoOne/lib/api/logger v0.1.0
 	github.com/Iori372552686/GoOne/lib/api/net_conf v0.1.0
 	github.com/Iori372552686/GoOne/lib/api/sharedstruct v0.1.0
-	github.com/Iori372552686/GoOne/lib/api/uerror v0.1.0
 	github.com/Iori372552686/GoOne/lib/contrib/config v0.1.0
 	github.com/Iori372552686/GoOne/lib/contrib/config/factory v0.1.0
 	github.com/Iori372552686/GoOne/lib/db/dal v0.1.0

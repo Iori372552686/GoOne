@@ -2,12 +2,13 @@ package service
 
 import (
 	"fmt"
-	"github.com/Iori372552686/GoOne/lib/api/uerror"
+	"github.com/Iori372552686/GoOne/lib/api/gerr"
 	"github.com/Iori372552686/GoOne/tools/cfgtool/domain"
 	"github.com/Iori372552686/GoOne/tools/cfgtool/internal/base"
 	"github.com/Iori372552686/GoOne/tools/cfgtool/internal/errs"
 	"github.com/Iori372552686/GoOne/tools/cfgtool/internal/logx"
 	"github.com/Iori372552686/GoOne/tools/cfgtool/internal/manager"
+	g1_protocol "github.com/Iori372552686/g1_common/protocol"
 	"github.com/jhump/protoreflect/desc"
 	"github.com/jhump/protoreflect/dynamic"
 	"strings"
@@ -39,7 +40,7 @@ func GenData() error {
 		// 反射new一个对象
 		ary := manager.NewProto(cfg.FileName, cfg.Name+"Ary")
 		if ary == nil {
-			return uerror.New(1, -1, "new %sAry is nil", cfg.Name)
+			return gerr.New(g1_protocol.ErrorCode_ERR_INTERNAL, "cfgtool_gen_ary", "new %sAry is nil", cfg.Name)
 		}
 
 		// 几种结构加载xlsx数据
@@ -290,7 +291,7 @@ func parseFieldValue(file, sheet string, field *base.Field, rowIndex int, raw st
 func parseStructMessage(f *base.Struct, rowIndex int, raw string) (*dynamic.Message, error) {
 	item := manager.NewProto(f.FileName, f.Name)
 	if item == nil {
-		return nil, uerror.New(1, -1, "new %s is nil", f.Name)
+		return nil, gerr.New(g1_protocol.ErrorCode_ERR_INTERNAL, "cfgtool_gen_conf", "new %s is nil", f.Name)
 	}
 
 	// 结构体成员按 ',' 分隔（叶子层；与数组 '|' 和 map K:V ':' 正交，无歧义）

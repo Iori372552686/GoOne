@@ -1,7 +1,8 @@
 package base
 
 import (
-	"github.com/Iori372552686/GoOne/lib/api/uerror"
+	"github.com/Iori372552686/GoOne/lib/api/gerr"
+	g1_protocol "github.com/Iori372552686/g1_common/protocol"
 	"go/format"
 	"os"
 	"path/filepath"
@@ -38,12 +39,12 @@ func Save(path, filename string, buf []byte) error {
 	fileName := filepath.Join(path, filename)
 	// 创建目录
 	if err := os.MkdirAll(filepath.Dir(fileName), os.FileMode(0777)); err != nil {
-		return uerror.New(1, -1, "filename: %s, error: %v", fileName, err)
+		return gerr.New(g1_protocol.ErrorCode_ERR_INTERNAL, "cfgtool_read_file", "filename: %s, error: %v", fileName, err)
 	}
 
 	// 写入文件
 	if err := os.WriteFile(fileName, buf, os.FileMode(0666)); err != nil {
-		return uerror.New(1, -1, "filename: %s, error: %v", fileName, err)
+		return gerr.New(g1_protocol.ErrorCode_ERR_INTERNAL, "cfgtool_read_file", "filename: %s, error: %v", fileName, err)
 	}
 	return nil
 }
@@ -53,7 +54,7 @@ func SaveGo(path, filename string, buf []byte) error {
 	if err != nil {
 		Save("./", "gen_error.gen.go", buf)
 
-		return uerror.New(1, -1, "格式化失败: %v", err)
+		return gerr.New(g1_protocol.ErrorCode_ERR_INTERNAL, "cfgtool_format", "格式化失败: %v", err)
 	}
 	return Save(path, filename, result)
 }
