@@ -194,8 +194,8 @@ func IsSameMinuteBySec(t1, t2 int64) bool {
  * @return: bool
  **/
 func IsSameMinute(t1, t2 int64) bool {
-	time1 := time.Unix(t1, 0)
-	time2 := time.Unix(t2, 0)
+	time1 := time.Unix(t1, 0).UTC()
+	time2 := time.Unix(t2, 0).UTC()
 	return IsSameDay(t1, t2) && time1.Hour() == time2.Hour() && time1.Minute() == time2.Minute()
 }
 
@@ -217,8 +217,8 @@ func IsSameHourBySec(t1, t2 int64) bool {
  * @return: bool
  **/
 func IsSameHour(t1, t2 int64) bool {
-	time1 := time.Unix(t1, 0)
-	time2 := time.Unix(t2, 0)
+	time1 := time.Unix(t1, 0).UTC()
+	time2 := time.Unix(t2, 0).UTC()
 	return IsSameDay(t1, t2) && time1.Hour() == time2.Hour()
 }
 
@@ -251,8 +251,8 @@ func HowDiffDays(t1, t2 int64) int32 {
  * @Author: Iori
  **/
 func IsSameDay(t1, t2 int64) bool {
-	time1 := time.Unix(t1, 0)
-	time2 := time.Unix(t2, 0)
+	time1 := time.Unix(t1, 0).UTC()
+	time2 := time.Unix(t2, 0).UTC()
 	return time1.YearDay() == time2.YearDay() && time1.Year() == time2.Year()
 }
 
@@ -265,8 +265,8 @@ func IsSameDay(t1, t2 int64) bool {
  * @Author: Iori
  **/
 func IsSameDayByDayBeginHour(t1, t2 int64, dayBeginTime int) bool {
-	time1 := time.Unix(t1, 0)
-	time2 := time.Unix(t2, 0)
+	time1 := time.Unix(t1, 0).UTC()
+	time2 := time.Unix(t2, 0).UTC()
 	return IsSameDay(t1, t2) && time1.Hour() < dayBeginTime && time2.Hour() >= dayBeginTime
 }
 
@@ -278,8 +278,8 @@ func IsSameDayByDayBeginHour(t1, t2 int64, dayBeginTime int) bool {
  * @Author: Iori
  **/
 func IsSameWeek(t1, t2 int64) bool {
-	y1, w1 := time.Unix(t1, 0).ISOWeek()
-	y2, w2 := time.Unix(t2, 0).ISOWeek()
+	y1, w1 := time.Unix(t1, 0).UTC().ISOWeek()
+	y2, w2 := time.Unix(t2, 0).UTC().ISOWeek()
 	return y1 == y2 && w1 == w2
 }
 
@@ -291,8 +291,8 @@ func IsSameWeek(t1, t2 int64) bool {
  * @Author: Iori
  **/
 func IsSameMonth(t1, t2 int64) bool {
-	tt1 := time.Unix(t1, 0)
-	tt2 := time.Unix(t2, 0)
+	tt1 := time.Unix(t1, 0).UTC()
+	tt2 := time.Unix(t2, 0).UTC()
 	return tt1.Year() == tt2.Year() && tt1.Month() == tt2.Month()
 }
 
@@ -304,8 +304,8 @@ func IsSameMonth(t1, t2 int64) bool {
  * @Author: Iori
  **/
 func IsSameYear(t1, t2 int64) bool {
-	tt1 := time.Unix(t1, 0)
-	tt2 := time.Unix(t2, 0)
+	tt1 := time.Unix(t1, 0).UTC()
+	tt2 := time.Unix(t2, 0).UTC()
 	return tt1.Year() == tt2.Year()
 }
 
@@ -380,8 +380,8 @@ func HowDiffWeek(t1, t2 int64) int32 {
  * @Author: Iori
  **/
 func HowDiffMonth(t1, t2 int64) int32 {
-	tt1 := time.Unix(t1, 0)
-	tt2 := time.Unix(t2, 0)
+	tt1 := time.Unix(t1, 0).UTC()
+	tt2 := time.Unix(t2, 0).UTC()
 
 	return int32(math.Abs(float64((tt1.Year()-tt2.Year())*12 + (int(tt1.Month()) - int(tt2.Month())))))
 }
@@ -394,8 +394,8 @@ func HowDiffMonth(t1, t2 int64) int32 {
  * @Author: Iori
  **/
 func HowDiffYear(t1, t2 int64) int32 {
-	tt1 := time.Unix(t1, 0)
-	tt2 := time.Unix(t2, 0)
+	tt1 := time.Unix(t1, 0).UTC()
+	tt2 := time.Unix(t2, 0).UTC()
 
 	return int32(math.Abs(float64(tt1.Year() - tt2.Year())))
 }
