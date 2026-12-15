@@ -1,7 +1,7 @@
-github.com/Iori372552686/GoOne/lib/api/logger v0.1.0 h1:ihQqJ4Em4+2cXPS4LCQ4IaFN7t9UOAblY1pK8iOMN4E=
-github.com/Iori372552686/GoOne/lib/api/logger v0.1.0/go.mod h1:DYHUpPQDJo86/b8YDyS6biONFhu+MzAp45i9BYE/xBM=
-github.com/Iori372552686/GoOne/lib/service/scheduler v0.1.0 h1:rR30IMiYkwQG8wHGicsUx5SskmutB7s/gzgTPLQB/v0=
-github.com/Iori372552686/GoOne/lib/service/scheduler v0.1.0/go.mod h1:HehltUZxSvuM5woQRbkDDyjCmJ5jX+PJ9TsFsVgonto=
+github.com/Iori372552686/GoOne/lib/api/logger v0.1.0 h1:4RXhX4hZMDnFZoLwP3VegKAQKklGZqejKjWXDF8HL1Y=
+github.com/Iori372552686/GoOne/lib/api/logger v0.1.0/go.mod h1:1ILLu+9TT+HtyPiaEzdOPa8Kjf4j2vFx3jtByb1o4LY=
+github.com/Iori372552686/GoOne/lib/service/scheduler v0.1.0 h1:0koVKisUZcHgvw3HisNxo/8ziEys3Iwey6cL+KZeM5Y=
+github.com/Iori372552686/GoOne/lib/service/scheduler v0.1.0/go.mod h1:YOIx3M4ezILlgzsC0Vn8X5kUFlUaOlYixLvUOipbFWI=
 github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
 github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
 github.com/bytedance/gopkg v0.1.3 h1:TPBSwH8RsouGCBcMBktLt1AymVo2TVsBVCY4b6TnZ/M=
