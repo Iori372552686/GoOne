@@ -52,7 +52,12 @@ func ParseTimestamp(time_format string, local_tz bool, utc_offset int32, country
 * @Author: Iori
 **/
 func DiffTimeRange(start_time, end_time int64, local_tz bool, utc_offset int32, country string) int64 {
-	zone_now := LocalTimestamp(time.Now().Unix(), local_tz, utc_offset, country)
+	return DiffTimeRangeAt(start_time, end_time, local_tz, utc_offset, country, time.Now().Unix())
+}
+
+// DiffTimeRangeAt reports the same signed distance as DiffTimeRange for the supplied Unix second.
+func DiffTimeRangeAt(start_time, end_time int64, local_tz bool, utc_offset int32, country string, nowUnix int64) int64 {
+	zone_now := localTimestampAt(nowUnix, local_tz, utc_offset, country)
 	if zone_now-start_time < 0 {
 		return zone_now - start_time
 	} else if zone_now-end_time > 0 {
@@ -76,11 +81,15 @@ func LocalTimestamp(tt int64, local_tz bool, utc_offset int32, country string) i
 		tt = time.Now().Unix()
 	}
 
+	return localTimestampAt(tt, local_tz, utc_offset, country)
+}
+
+func localTimestampAt(tt int64, local_tz bool, utc_offset int32, country string) int64 {
 	if !local_tz {
 		if utc_offset == 0 {
 			utc_offset = GetConfTimeOffset(country)
 		}
-		tt += int64(utc_offset * SECONDS_PER_MINUTE)
+		tt += int64(utc_offset) * SECONDS_PER_MINUTE
 	}
 
 	return tt
@@ -95,7 +104,12 @@ func LocalTimestamp(tt int64, local_tz bool, utc_offset int32, country string) i
 * @Author: Iori
 **/
 func SameHour(t1 int64, local_tz bool, utc_offset int32, country string) bool {
-	return IsSameHour(t1, LocalTimestamp(time.Now().Unix(), local_tz, utc_offset, country))
+	return SameHourAt(t1, local_tz, utc_offset, country, time.Now().Unix())
+}
+
+// SameHourAt reports whether t1 and the shifted reference time share a UTC hour.
+func SameHourAt(t1 int64, local_tz bool, utc_offset int32, country string, nowUnix int64) bool {
+	return IsSameHour(t1, localTimestampAt(nowUnix, local_tz, utc_offset, country))
 }
 
 /**
@@ -107,7 +121,12 @@ func SameHour(t1 int64, local_tz bool, utc_offset int32, country string) bool {
 * @Author: Iori
 **/
 func SameDay(t1 int64, local_tz bool, utc_offset int32, country string) bool {
-	return IsSameDay(t1, LocalTimestamp(time.Now().Unix(), local_tz, utc_offset, country))
+	return SameDayAt(t1, local_tz, utc_offset, country, time.Now().Unix())
+}
+
+// SameDayAt reports whether t1 and the shifted reference time share a UTC day.
+func SameDayAt(t1 int64, local_tz bool, utc_offset int32, country string, nowUnix int64) bool {
+	return IsSameDay(t1, localTimestampAt(nowUnix, local_tz, utc_offset, country))
 }
 
 /**
@@ -119,7 +138,12 @@ func SameDay(t1 int64, local_tz bool, utc_offset int32, country string) bool {
 * @Author: Iori
 **/
 func SameWeek(t1 int64, local_tz bool, utc_offset int32, country string) bool {
-	return IsSameWeek(t1, LocalTimestamp(time.Now().Unix(), local_tz, utc_offset, country))
+	return SameWeekAt(t1, local_tz, utc_offset, country, time.Now().Unix())
+}
+
+// SameWeekAt reports whether t1 and the shifted reference time share a UTC ISO week.
+func SameWeekAt(t1 int64, local_tz bool, utc_offset int32, country string, nowUnix int64) bool {
+	return IsSameWeek(t1, localTimestampAt(nowUnix, local_tz, utc_offset, country))
 }
 
 /**
@@ -131,7 +155,12 @@ func SameWeek(t1 int64, local_tz bool, utc_offset int32, country string) bool {
 * @Author: Iori
 **/
 func SameMonth(t1 int64, local_tz bool, utc_offset int32, country string) bool {
-	return IsSameMonth(t1, LocalTimestamp(time.Now().Unix(), local_tz, utc_offset, country))
+	return SameMonthAt(t1, local_tz, utc_offset, country, time.Now().Unix())
+}
+
+// SameMonthAt reports whether t1 and the shifted reference time share a UTC month.
+func SameMonthAt(t1 int64, local_tz bool, utc_offset int32, country string, nowUnix int64) bool {
+	return IsSameMonth(t1, localTimestampAt(nowUnix, local_tz, utc_offset, country))
 }
 
 /**
@@ -143,7 +172,12 @@ func SameMonth(t1 int64, local_tz bool, utc_offset int32, country string) bool {
 * @Author: Iori
 **/
 func SameYear(t1 int64, local_tz bool, utc_offset int32, country string) bool {
-	return IsSameYear(t1, LocalTimestamp(time.Now().Unix(), local_tz, utc_offset, country))
+	return SameYearAt(t1, local_tz, utc_offset, country, time.Now().Unix())
+}
+
+// SameYearAt reports whether t1 and the shifted reference time share a UTC year.
+func SameYearAt(t1 int64, local_tz bool, utc_offset int32, country string, nowUnix int64) bool {
+	return IsSameYear(t1, localTimestampAt(nowUnix, local_tz, utc_offset, country))
 }
 
 /**
@@ -155,7 +189,12 @@ func SameYear(t1 int64, local_tz bool, utc_offset int32, country string) bool {
 * @Author: Iori
 **/
 func DiffMin(t1 int64, local_tz bool, utc_offset int32, country string) int32 {
-	return HowDiffMin(t1, LocalTimestamp(time.Now().Unix(), local_tz, utc_offset, country))
+	return DiffMinAt(t1, local_tz, utc_offset, country, time.Now().Unix())
+}
+
+// DiffMinAt counts UTC minute boundaries between t1 and the shifted reference time.
+func DiffMinAt(t1 int64, local_tz bool, utc_offset int32, country string, nowUnix int64) int32 {
+	return HowDiffMin(t1, localTimestampAt(nowUnix, local_tz, utc_offset, country))
 }
 
 /**
@@ -167,7 +206,12 @@ func DiffMin(t1 int64, local_tz bool, utc_offset int32, country string) int32 {
 * @Author: Iori
 **/
 func DiffHour(t1 int64, local_tz bool, utc_offset int32, country string) int32 {
-	return HowDiffHour(t1, LocalTimestamp(time.Now().Unix(), local_tz, utc_offset, country))
+	return DiffHourAt(t1, local_tz, utc_offset, country, time.Now().Unix())
+}
+
+// DiffHourAt counts UTC hour boundaries between t1 and the shifted reference time.
+func DiffHourAt(t1 int64, local_tz bool, utc_offset int32, country string, nowUnix int64) int32 {
+	return HowDiffHour(t1, localTimestampAt(nowUnix, local_tz, utc_offset, country))
 }
 
 /**
@@ -179,7 +223,12 @@ func DiffHour(t1 int64, local_tz bool, utc_offset int32, country string) int32 {
 * @Author: Iori
 **/
 func DiffDay(t1 int64, local_tz bool, utc_offset int32, country string) int32 {
-	return HowDiffDays(t1, LocalTimestamp(time.Now().Unix(), local_tz, utc_offset, country))
+	return DiffDayAt(t1, local_tz, utc_offset, country, time.Now().Unix())
+}
+
+// DiffDayAt counts UTC day boundaries between t1 and the shifted reference time.
+func DiffDayAt(t1 int64, local_tz bool, utc_offset int32, country string, nowUnix int64) int32 {
+	return HowDiffDays(t1, localTimestampAt(nowUnix, local_tz, utc_offset, country))
 }
 
 /**
@@ -191,7 +240,12 @@ func DiffDay(t1 int64, local_tz bool, utc_offset int32, country string) int32 {
 * @Author: Iori
 **/
 func DiffWeek(t1 int64, local_tz bool, utc_offset int32, country string) int32 {
-	return HowDiffWeek(t1, LocalTimestamp(time.Now().Unix(), local_tz, utc_offset, country))
+	return DiffWeekAt(t1, local_tz, utc_offset, country, time.Now().Unix())
+}
+
+// DiffWeekAt counts UTC ISO week boundaries between t1 and the shifted reference time.
+func DiffWeekAt(t1 int64, local_tz bool, utc_offset int32, country string, nowUnix int64) int32 {
+	return HowDiffWeek(t1, localTimestampAt(nowUnix, local_tz, utc_offset, country))
 }
 
 /**
@@ -203,7 +257,12 @@ func DiffWeek(t1 int64, local_tz bool, utc_offset int32, country string) int32 {
 * @Author: Iori
 **/
 func DiffMonth(t1 int64, local_tz bool, utc_offset int32, country string) int32 {
-	return HowDiffMonth(t1, LocalTimestamp(time.Now().Unix(), local_tz, utc_offset, country))
+	return DiffMonthAt(t1, local_tz, utc_offset, country, time.Now().Unix())
+}
+
+// DiffMonthAt counts UTC month boundaries between t1 and the shifted reference time.
+func DiffMonthAt(t1 int64, local_tz bool, utc_offset int32, country string, nowUnix int64) int32 {
+	return HowDiffMonth(t1, localTimestampAt(nowUnix, local_tz, utc_offset, country))
 }
 
 /**
@@ -215,7 +274,12 @@ func DiffMonth(t1 int64, local_tz bool, utc_offset int32, country string) int32 
 * @Author: Iori
 **/
 func DiffYear(t1 int64, local_tz bool, utc_offset int32, country string) int32 {
-	return HowDiffYear(t1, LocalTimestamp(time.Now().Unix(), local_tz, utc_offset, country))
+	return DiffYearAt(t1, local_tz, utc_offset, country, time.Now().Unix())
+}
+
+// DiffYearAt counts UTC year boundaries between t1 and the shifted reference time.
+func DiffYearAt(t1 int64, local_tz bool, utc_offset int32, country string, nowUnix int64) int32 {
+	return HowDiffYear(t1, localTimestampAt(nowUnix, local_tz, utc_offset, country))
 }
 
 /*
