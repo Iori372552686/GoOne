@@ -153,7 +153,7 @@ var (
 		"UZ": 300,
 		"PR": -240,
 		"IR": 210,
-		"GL": -180,
+		"GL": -120, // Nuuk standard time; no DST.
 		"GB": 0,
 		"TR": 180,
 		"KZ": 300,
