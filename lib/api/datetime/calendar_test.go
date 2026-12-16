@@ -44,7 +44,7 @@ func TestCalendarComparisonsUseUTC(t *testing.T) {
 func TestConfiguredFixedOffsets(t *testing.T) {
 	for code, want := range map[string]int32{
 		"es": 60, "CO": -300, "MK": 60, "UY": -180, "JO": 180,
-		"SY": 180, "KZ": 300, "AE": 240, "SR": -180, "US": -480, "ZZ": 0, "": 0,
+		"gl": -120, "SY": 180, "KZ": 300, "AE": 240, "SR": -180, "US": -480, "ZZ": 0, "": 0,
 	} {
 		if got := GetConfTimeOffset(code); got != want {
 			t.Errorf("GetConfTimeOffset(%q) = %d, want %d", code, got, want)
