@@ -7,7 +7,7 @@
 [版本] 需要 Go 1.25.4 或更新版本。以下命令在模块的首发标签发布后可执行。
 
 ```sh
-go get github.com/Iori372552686/GoOne/lib/api/datetime@v0.1.1
+go get github.com/Iori372552686/GoOne/lib/api/datetime@v0.1.2
 ```
 
 ## 示例
